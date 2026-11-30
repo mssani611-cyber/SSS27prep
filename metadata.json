@@ -1,0 +1,6 @@
+{
+  "name": "SSC 2027 MCQ প্র্যাকটিস",
+  "description": "SSC বোর্ড ও টেস্ট পরীক্ষার অধ্যায়ভিত্তিক MCQ প্র্যাকটিস ও তাৎক্ষণিক ব্যাখ্যা ভিত্তিক প্রশ্ন ব্যাংক।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
