@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part A - Grammar (SSC 2027 - 300 Questions)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1f2937;
+      padding-bottom: 105px;
+    }
+
+    /* Top Header matching screenshot */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid #eceff4;
+      padding: 14px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .header-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .pill-btn {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .score-pill {
+      font-weight: 700;
+      color: #1b6b3a;
+      background: #eaf7ef;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Sticky Clue Box with Randomly Arranged Words */
+    .clue-box-wrap {
+      position: sticky;
+      top: 84px;
+      z-index: 35;
+      background: #f9fafb;
+      border: 1.5px solid #cfd6e0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 16px 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .clue-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .clue-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .clue-chip {
+      background: #ffffff;
+      border: 1.5px solid #b8c2cf;
+      color: #111827;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .clue-chip:active {
+      transform: scale(0.96);
+      border-color: #6b8afd;
+      background: #eef2ff;
+    }
+
+    .clue-chip.used {
+      opacity: 0.42;
+      background: #e5e7eb;
+      text-decoration: line-through;
+    }
+
+    /* Main Passage Area */
+    .content {
+      padding: 4px 16px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .set-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .question-prompt {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .passage {
+      font-size: 18px;
+      line-height: 2.35;
+      color: #1f2937;
+    }
+
+    /* Blank box styled like screenshot */
+    .blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      height: 44px;
+      padding: 0 12px;
+      margin: 0 4px;
+      vertical-align: middle;
+      background: #e9ecf1;
+      border: 1.5px dashed #8d96a5;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .blank.active {
+      background: #e6ecff;
+      border: 2.5px solid #8fa8ff;
+      box-shadow: 0 0 0 2px #5b7cfa;
+      color: #6d85e6;
+      letter-spacing: 2px;
+    }
+
+    .blank.filled {
+      background: #ffffff;
+      border-style: solid;
+      border-color: #64748b;
+      color: #111827;
+      letter-spacing: normal;
+    }
+
+    .blank.correct {
+      background: #dcfce7 !important;
+      border: 2px solid #16a34a !important;
+      color: #14532d !important;
+    }
+
+    .blank.wrong {
+      background: #fee2e2 !important;
+      border: 2px solid #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .act-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-check {
+      background: #1b6b3a;
+      color: #ffffff;
+    }
+
+    .btn-show {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-clear {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .answer-panel h4 {
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .answer-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .answer-cell {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-weight: 600;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Floating Green Eye Button (bottom-right like screenshot) */
+    .fab-eye {
+      position: fixed;
+      right: 16px;
+      bottom: 46px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #1b6b3a;
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(27, 107, 58, 0.35);
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Bengali instruction bar matching screenshot */
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #374151;
+      z-index: 45;
+    }
+
+    /* Set Picker Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .set-pick {
+      padding: 10px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .set-pick.current {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="header-title" onclick="openModal()">
+        Part A - Grammer (<span id="setNum">1</span>) ▾
+      </div>
+    </div>
+    <div class="header-controls">
+      <button class="pill-btn" onclick="openModal()">Sets 1–30 (300 Qs)</button>
+      <span class="score-pill" id="overallScore">Score: 0 / 300</span>
+      <button class="pill-btn" onclick="shuffleWords()">🔀 Shuffle</button>
+    </div>
+  </header>
+
+  <!-- Randomly Shuffled Clue Box -->
+  <section class="clue-box-wrap">
+    <div class="clue-meta">
+      <span>Clue Box (Randomly Arranged)</span>
+      <span id="selectedSlot">Active: (a)</span>
+    </div>
+    <div class="clue-words" id="clueWords"></div>
+  </section>
+
+  <!-- Passage & Blanks -->
+  <main class="content">
+    <div class="set-label" id="setSource"></div>
+    <div class="question-prompt">
+      1. Fill in the blanks with the words from the box. You may need to change the forms of some of the words. You may need to use one word more than once :
+    </div>
+    <div class="passage" id="passage"></div>
+
+    <div class="result-box" id="resultBox"></div>
+
+    <div class="action-row">
+      <button class="act-btn btn-check" onclick="checkSet()">✓ Check</button>
+      <button class="act-btn btn-show" onclick="toggleAnswerPanel()">Actual Answers</button>
+      <button class="act-btn btn-clear" onclick="clearSet()">Clear</button>
+    </div>
+
+    <div class="answer-panel" id="answerPanel">
+      <h4>Actual Answers (a – j):</h4>
+      <div class="answer-list" id="answerList"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="act-btn btn-clear" onclick="prevSet()">← Prev</button>
+      <button class="act-btn btn-show" onclick="nextSet()">Next →</button>
+    </div>
+  </main>
+
+  <button class="fab-eye" onclick="toggleAnswerPanel()" title="Actual Answers">👁</button>
+
+  <div class="footer-bar">
+    ফাঁকা ঘর ট্যাপ করে সিলেক্ট করো, তারপর ওপরের বক্স থেকে শব্দে ট্যাপ করো
+  </div>
+
+  <div class="modal" id="setModal" onclick="if(event.target.id==='setModal')this.style.display='none'">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Select Set (1 to 30)</h3>
+        <button class="pill-btn" onclick="document.getElementById('setModal').style.display='none'">✕</button>
+      </div>
+      <div class="modal-grid" id="modalGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // 30 Recent SSC Test Exam Sets (10 blanks each = 300 Questions)
+    const SETS = [
+      {
+        source: "Set 1 • Rajuk Uttara Model College Test Exam",
+        parts: [
+          "Loneliness means staying alone without (a)",
+          "company. Man is (b)",
+          "social being. He cannot live (c)",
+          ". He wants the company of others (d)",
+          "of his friends and relatives. When a man misses the company of any one in (e)",
+          "society, he feels lonely. Loneliness is a kind of (f)",
+          ". Sometimes we feel lonely (g)",
+          "the midst of many people because we do not find any (h)",
+          "situation to (i)",
+          "views with them. This kind of loneliness is very painful (j)",
+          "us."
+        ],
+        answers: ["any", "a", "alone", "especially", "the", "feeling", "in", "favourable", "exchange", "to"]
+      },
+      {
+        source: "Set 2 • Viqarunnisa Noon School & College Test Exam",
+        parts: [
+          "Patriotism is a noble (a)",
+          ". It inspires a man to shed every drop of blood to defend the (b)",
+          "of his country. A man without patriotism is no better than a (c)",
+          ". A true patriot is honoured by (d)",
+          ". He thinks for the (e)",
+          "of his country. On (f)",
+          "other hand, an unpatriotic man thinks only of his own (g)",
+          ". Those who die for the country are true (h)",
+          ". They are remembered even after their (i)",
+          ". So, we should cultivate the habit of (j)",
+          "from our childhood."
+        ],
+        answers: ["virtue", "independence", "beast", "all", "welfare", "the", "interest", "patriots", "death", "patriotism"]
+      },
+      {
+        source: "Set 3 • Notre Dame College / St. Joseph Test Exam",
+        parts: [
+          "Trees are very useful (a)",
+          "man. They are highly essential (b)",
+          "our existence. They protect the rich topsoil (c)",
+          "getting washed away by rainwater and floods. We can see trees being (d)",
+          "along mountain slopes, on roadsides, in parks and gardens. They add beauty (e)",
+          "our lives. They provide us (f)",
+          "food, wood, shade, shelter and so on. They take (g)",
+          "carbon dioxide and produce oxygen. As we know, by now man must (h)",
+          "oxygen to breathe and live. So, trees are our best friends and we should (i)",
+          "more trees to keep the environment (j)",
+          "."
+        ],
+        answers: ["to", "for", "from", "planted", "to", "with", "in", "inhale", "plant", "balanced"]
+      },
+      {
+        source: "Set 4 • Ideal School & College, Motijheel Test Exam",
+        parts: [
+          "Education is one of the basic (a)",
+          "of a human being. It is essential for any kind of (b)",
+          ". The poor socio-economic condition of our country can be largely (c)",
+          "to most people's inaccessibility to education. Many illiterate people do not have any (d)",
+          "of health, sanitation and population control. If they were (e)",
+          ", they could live a healthy and planned life. Education teaches us how to earn well and how to (f)",
+          "well. It enables us to make the right (g)",
+          "in life and to perform our duties properly. It enhances our (h)",
+          "to raise crops, store food, protect the environment and carry out our social (i)",
+          ". Thus, education plays a vital role in (j)",
+          "poverty."
+        ],
+        answers: ["needs", "development", "attributed", "knowledge", "educated", "spend", "choices", "ability", "responsibilities", "alleviating"]
+      },
+      {
+        source: "Set 5 • Holy Cross Girls' High School Test Exam",
+        parts: [
+          "A teacher is often compared (a)",
+          "an architect. He is called the architect of a nation. He is the light of (b)",
+          "and makes the illiterate people (c)",
+          "citizens of our country. But it is a matter of regret that the teachers are not held (d)",
+          "due respect in our society. They lead a humble life in the (e)",
+          "of want. Still they keep the light of education burning in order to remove the (f)",
+          "of illiteracy and superstitions (g)",
+          "the society. It is high time we (h)",
+          "our outlook towards the teachers. We must ensure their social and financial (i)",
+          "so that they can devote themselves (j)",
+          "nation building."
+        ],
+        answers: ["to", "learning", "worthy", "in", "midst", "darkness", "from", "changed", "security", "to"]
+      },
+      {
+        source: "Set 6 • Dhaka Residential Model College Test Exam",
+        parts: [
+          "Student life is a life of (a)",
+          "for future struggle. To make him (b)",
+          "for the struggle, education is necessary. So, the first and foremost duty of a student (c)",
+          "to prosecute his studies well. He who (d)",
+          "his lessons regularly (e)",
+          "well in the examination. On the (f)",
+          ", the student who wastes his time cuts a (g)",
+          "figure. It should be (h)",
+          "in mind that none can get back the (i)",
+          "time. If the students neglect their studies, they will suffer in the (j)",
+          "run."
+        ],
+        answers: ["preparation", "fit", "is", "learns", "does", "contrary", "sorry", "borne", "lost", "long"]
+      },
+      {
+        source: "Set 7 • Rajshahi Cadet College Test Exam",
+        parts: [
+          "Time is very (a)",
+          ". Time which is lost once is lost forever. There is a proverb that time and tide (b)",
+          "for none. It is time which does not have any relative feelings. If it is not used (c)",
+          ", one must suffer in the long run. On the other hand, we can go a long way (d)",
+          "being realized of the value of time. Those who have become great have made (e)",
+          "use of time. They never put (f)",
+          "their work for tomorrow. As a result, they have (g)",
+          "top position in society. So, it is our duty to follow them (h)",
+          "that we can prosper in life. A student must make a daily (i)",
+          "and follow it strictly to achieve (j)",
+          "."
+        ],
+        answers: ["valuable", "wait", "properly", "by", "proper", "off", "reached", "so", "routine", "success"]
+      },
+      {
+        source: "Set 8 • Cumilla Zilla School Test Exam",
+        parts: [
+          "Punctuality is of (a)",
+          "value to a student. An unpunctual boy who is (b)",
+          "in the class will miss a part of his lesson and (c)",
+          "lag behind. But (d)",
+          "punctual student will learn his lesson in time and do well in the examination. Punctuality is (e)",
+          "key to success in life. We all (f)",
+          "be punctual in our activities. If we maintain punctuality, we will be (g)",
+          "by everybody. In every sphere of life, punctuality brings (h)",
+          "and discipline. Therefore, we should form the habit of being punctual (i)",
+          "our early life to shine (j)",
+          "life."
+        ],
+        answers: ["great", "late", "will", "a", "the", "should", "respected", "order", "from", "in"]
+      },
+      {
+        source: "Set 9 • Chattogram Collegiate School Test Exam",
+        parts: [
+          "Books are men's best (a)",
+          "in life. You may have many good friends, but you do not (b)",
+          "them when you need them. They may not always come to you (c)",
+          "sympathy. One or two may prove false and do you much (d)",
+          ". But books are always ready to be (e)",
+          "your side. Some books will make you laugh, some others will give you much (f)",
+          ". Again some books will bring new knowledge and ideas. They are your (g)",
+          "friends throughout your life. So, we should cultivate the habit of (h)",
+          "books. Good books enrich our minds and broaden our (i)",
+          ". Truly, a room without books is like a body without a (j)",
+          "."
+        ],
+        answers: ["friends", "find", "with", "harm", "by", "pleasure", "real", "reading", "outlook", "soul"]
+      },
+      {
+        source: "Set 10 • Sylhet Govt. Pilot High School Test Exam",
+        parts: [
+          "Traffic jam is (a)",
+          "problem in all towns and cities in Bangladesh. It occurs where a (b)",
+          "of vehicles crowd so close that (c)",
+          "becomes impossible for some time. It is more common where the streets are narrow and have many bends. Weak traffic control system is also largely (d)",
+          "for it. Traffic jam is very vexatious and time killing. When caught in a traffic jam, we simply get (e)",
+          "up. It causes great (f)",
+          "to the ambulance carrying dying patients and the fire brigade vehicles. However, this problem can be (g)",
+          "to a great extent by imposing traffic rules strictly. Unlicensed vehicles should be (h)",
+          "from the roads and spacious roads should be (i)",
+          "to ensure smooth (j)",
+          "."
+        ],
+        answers: ["a", "number", "movement", "responsible", "stuck", "suffering", "solved", "removed", "constructed", "communication"]
+      },
+      {
+        source: "Set 11 • Jashore Zilla School Test Exam",
+        parts: [
+          "Environment pollution has become one of the (a)",
+          "problems in our country. In the cities, air is constantly being (b)",
+          "by smoke of factories and vehicles. Even the ground we walk (c)",
+          "both in urban and rural areas is polluted by (d)",
+          ". Water is also polluted in various ways (e)",
+          "our country. We must (f)",
+          "measures to control this pollution. Otherwise, our life on earth will be (g)",
+          "threat. Mass awareness should be (h)",
+          "among people so that they stop throwing waste here and there. Planting more trees can also help (i)",
+          "air pollution to a (j)",
+          "extent."
+        ],
+        answers: ["greatest", "polluted", "on", "garbage", "in", "take", "under", "created", "reduce", "great"]
+      },
+      {
+        source: "Set 12 • Barishal Zilla School Test Exam",
+        parts: [
+          "Honesty is a (a)",
+          "virtue. It helps a man to succeed in life. An honest man is (b)",
+          "by all. Nobody believes a (c)",
+          "man. A man may be eminent (d)",
+          "means of dishonesty, but that is short lived. A dishonest man suffers in the long run. So, we should try to be honest (e)",
+          "sincere if we want to be respected (f)",
+          "society. Honesty gives us mental (g)",
+          "and confidence. An honest person never fears (h)",
+          "except Allah. Even his enemies are forced to (i)",
+          "his integrity in the (j)",
+          "of time."
+        ],
+        answers: ["great", "respected", "dishonest", "by", "and", "in", "peace", "anyone", "admit", "course"]
+      },
+      {
+        source: "Set 13 • Dinajpur Zilla School Test Exam",
+        parts: [
+          "Morning walk is an exercise (a)",
+          "for the people of all ages. It gives us (b)",
+          "benefits. The people who wake (c)",
+          "early and go out for a walk can enjoy fresh morning air. Moreover, this exercise helps them (d)",
+          "good health. Again, they can (e)",
+          "a good start of their work. It keeps their mind cheerful (f)",
+          "the whole day. In the morning, nature looks calm and (g)",
+          ". The sweet chirping of birds refreshes our (h)",
+          ". Therefore, everyone should form the habit of walking (i)",
+          "the morning to remain physically fit and (j)",
+          "active."
+        ],
+        answers: ["suitable", "numerous", "up", "maintain", "make", "throughout", "quiet", "mind", "in", "mentally"]
+      },
+      {
+        source: "Set 14 • Mymensingh Zilla School Test Exam",
+        parts: [
+          "Computer is one of the greatest (a)",
+          "of modern science. It has brought about a (b)",
+          "change in human life. Nowadays, it is used in almost every (c)",
+          "of life. In educational institutions, offices, banks, hospitals and industries, computer is (d)",
+          "used. It can solve complex mathematical problems within a (e)",
+          "of seconds. Through the internet, computer has turned the whole world into a (f)",
+          "village. Students can gather vast knowledge (g)",
+          "sitting at home. However, excessive use of computer games and social media can (h)",
+          "the young generation. So, we must use this wonderful device (i)",
+          "and constructively for human (j)",
+          "."
+        ],
+        answers: ["wonders", "revolutionary", "sphere", "widely", "fraction", "global", "while", "harm", "wisely", "welfare"]
+      },
+      {
+        source: "Set 15 • Bogura Zilla School Test Exam",
+        parts: [
+          "Water is an important (a)",
+          "of the environment. Without water, no living being can (b)",
+          "on earth. That is why water is called (c)",
+          ". But this vital element is being (d)",
+          "every day in many ways. Farmers use chemical fertilizers and insecticides in their fields which get (e)",
+          "away into rivers and canals by rain. Mills and factories throw their toxic (f)",
+          "into rivers. Water vehicles also dump oil and human waste into water. As a result, water becomes (g)",
+          "for drinking and aquatic animals die. To prevent water pollution, strict laws should be (h)",
+          "and public awareness must be (i)",
+          "immediately to save our (j)",
+          "."
+        ],
+        answers: ["element", "survive", "life", "polluted", "washed", "waste", "unfit", "enforced", "raised", "environment"]
+      },
+      {
+        source: "Set 16 • Faujdarhat Cadet College Test Exam",
+        parts: [
+          "Diligence means an (a)",
+          "to perform a work successfully. To be successful in life, one must be (b)",
+          ". A lazy man can never prosper in life. God helps those who help (c)",
+          ". So, we should work hard to (d)",
+          "our goals. History tells us that all great men of the world became famous (e)",
+          "dint of hard labour and perseverance. A student who is diligent studies (f)",
+          "and never wastes his valuable time. He faces every challenge with (g)",
+          "and determination. On the other hand, an idle person always depends on (h)",
+          "and lags behind. Thus, diligence is the true (i)",
+          "of good luck and lasting (j)",
+          "."
+        ],
+        answers: ["effort", "diligent", "themselves", "achieve", "by", "attentively", "courage", "luck", "mother", "success"]
+      },
+      {
+        source: "Set 17 • Mirzapur Cadet College Test Exam",
+        parts: [
+          "Physical exercise means the regular (a)",
+          "of the limbs of our body according to rules. It is very (b)",
+          "for keeping our body fit and mind sound. There is a wise saying that a sound mind lives in a (c)",
+          "body. Without physical exercise, our body becomes weak and prone (d)",
+          "diseases. Walking, swimming, running and playing outdoor games are good forms (e)",
+          "exercise. It improves blood (f)",
+          "and strengthens our muscles. Students who take regular exercise can concentrate better (g)",
+          "their studies. However, over-exercise is harmful to health. So, we should take exercise (h)",
+          "and regularly to enjoy a healthy and (i)",
+          "life full of (j)",
+          "."
+        ],
+        answers: ["movement", "essential", "sound", "to", "of", "circulation", "on", "moderately", "happy", "energy"]
+      },
+      {
+        source: "Set 18 • Pabna Cadet College Test Exam",
+        parts: [
+          "A farmer is a person who cultivates land and (a)",
+          "crops. He is a very important member of our (b)",
+          ". Though he works hard from dawn to dusk, he leads a very (c)",
+          "life. He does not get enough food to eat or good clothes to (d)",
+          ". Sometimes his crops are destroyed by floods, droughts or (e)",
+          ". Still he continues his work to feed the (f)",
+          "nation. Without his hard labour, we would face severe (g)",
+          "of food. Therefore, the government should provide farmers with quality seeds, fertilizers and modern (h)",
+          "at a low cost. We must show due respect (i)",
+          "our farmers who are the backbone of our (j)",
+          "."
+        ],
+        answers: ["grows", "society", "poor", "wear", "cyclones", "entire", "shortage", "machinery", "to", "economy"]
+      },
+      {
+        source: "Set 19 • Rangpur Cadet College Test Exam",
+        parts: [
+          "Truthfulness is the greatest of all (a)",
+          "in a man's life. It means the habit of speaking the (b)",
+          ". A truthful person is trusted and respected (c)",
+          "everyone. Even if he faces temporary difficulties, he comes out (d)",
+          "in the end. On the contrary, a liar is hated and (e)",
+          "by all. Nobody believes him even when he speaks the truth. To hide one lie, he has to tell a (f)",
+          "of lies. Ultimately, his falsehood is (g)",
+          "and he suffers disgrace. Therefore, we should cultivate the habit of truthfulness (h)",
+          "our childhood. It ennobles our character and brings us closer (i)",
+          "the Creator as well as (j)",
+          "."
+        ],
+        answers: ["virtues", "truth", "by", "victorious", "distrusted", "number", "exposed", "from", "to", "mankind"]
+      },
+      {
+        source: "Set 20 • Jhenaidah Cadet College Test Exam",
+        parts: [
+          "Deforestation means cutting down trees (a)",
+          "large numbers. The causes of deforestation are many. Bangladesh is a densely (b)",
+          "country. Its population is increasing (c)",
+          "an alarming rate. More people need more food, shelter and agricultural land. So, people are cutting down trees to (d)",
+          "their demands. Moreover, dishonest people cut trees illegally to make quick (e)",
+          ". As a result of deforestation, carbon dioxide is increasing in the atmosphere and causing global (f)",
+          ". Wildlife is losing its natural (g)",
+          "and soil erosion is taking place. To save our country from ecological (h)",
+          ", we must stop indiscriminate cutting of trees and launch a massive tree (i)",
+          "programme across the (j)",
+          "."
+        ],
+        answers: ["in", "populated", "at", "meet", "profit", "warming", "habitat", "disaster", "plantation", "country"]
+      },
+      {
+        source: "Set 21 • Barishal Cadet College Test Exam",
+        parts: [
+          "Mobile phone is one of the wonderful (a)",
+          "of modern science. It has added a new (b)",
+          "to our communication system. Now we can communicate with anyone living in any (c)",
+          "of the world within seconds. Besides making calls and sending messages, it is used for internet browsing, online classes, banking and (d)",
+          ". During emergencies, a mobile phone proves to be a great (e)",
+          ". However, it has some demerits too. Young students often waste valuable time playing games or scrolling social media (f)",
+          "late at night. Criminals also use it to commit (g)",
+          ". So, we should use mobile phones carefully and (h)",
+          "so that its benefits outweigh its (i)",
+          "effects on our (j)",
+          "."
+        ],
+        answers: ["inventions", "dimension", "corner", "entertainment", "blessing", "until", "crimes", "responsibly", "harmful", "society"]
+      },
+      {
+        source: "Set 22 • Cumilla Cadet College Test Exam",
+        parts: [
+          "Drug addiction is now a serious (a)",
+          "problem in our country. Young boys and girls are mostly the (b)",
+          "of this curse. Frustration, unemployment, bad company and lack of family (c)",
+          "are the main causes of drug addiction. Once a person gets addicted, he loses his physical and mental (d)",
+          ". To manage money for buying drugs, addicts often get involved (e)",
+          "stealing, hijacking and other antisocial activities. Thus, a promising life is (f)",
+          "prematurely. To save our youth from this deadly trap, strict laws must be enforced against drug (g)",
+          ". Parents should also be friendly and keep a close (h)",
+          "on their children. Awareness campaigns should be organized to educate people (i)",
+          "the fatal consequences of (j)",
+          "."
+        ],
+        answers: ["social", "victims", "bonding", "strength", "in", "ruined", "traffickers", "watch", "about", "drugs"]
+      },
+      {
+        source: "Set 23 • Sylhet Cadet College Test Exam",
+        parts: [
+          "A rainy day is a day when it rains (a)",
+          "all day long. The sky remains overcast with thick black (b)",
+          ". The sun is not seen at all. Sometimes thunderbolts roar and lightning (c)",
+          "across the sky. Roads become muddy and (d)",
+          ". Poor people and day labourers suffer much because they cannot go out to (e)",
+          "their livelihood. Students usually cannot go to school and enjoy a (f)",
+          "at home. Many people spend the day reading storybooks, listening to music or chatting with family (g)",
+          ". Hot khichuri with fried hilsa is a favourite dish (h)",
+          "such a day. Though a rainy day hampers normal activities, it brings a pleasant (i)",
+          "to nature and relieves us from scorching (j)",
+          "."
+        ],
+        answers: ["almost", "clouds", "flashes", "slippery", "earn", "holiday", "members", "on", "freshness", "heat"]
+      },
+      {
+        source: "Set 24 • Mymensingh Girls' Cadet College Test Exam",
+        parts: [
+          "Female education is very essential for the overall (a)",
+          "of a nation. Half of the total population of our country are women. Keeping them uneducated, no nation can expect true (b)",
+          ". An educated mother can bring up her children in a proper (c)",
+          ". Napoleon rightly said, 'Give me an educated mother, I will give you an educated (d)",
+          ".' Nowadays, girls are doing very well in every (e)",
+          "of education and employment. They are working as doctors, engineers, teachers, pilots and administrators. However, in rural areas, early marriage and poverty still (f)",
+          "girls from continuing their studies. The government has taken several steps including free tuition and stipends to (g)",
+          "female education. We must change our narrow outlook and ensure equal (h)",
+          "for girls so that they can contribute (i)",
+          "to national (j)",
+          "."
+        ],
+        answers: ["development", "progress", "way", "nation", "field", "prevent", "encourage", "opportunities", "effectively", "prosperity"]
+      },
+      {
+        source: "Set 25 • Joypurhat Girls' Cadet College Test Exam",
+        parts: [
+          "Good manners are an important part of our (a)",
+          ". They cost nothing, yet they bring us love and (b)",
+          "from others. A person with good manners behaves politely with everyone regardless of their social (c)",
+          ". Saying 'please', 'thank you' and 'sorry' at the right moment shows our (d)",
+          "and respect for others. Good manners are first learnt at (e)",
+          "from parents and elders. Teachers also play a vital role in shaping the (f)",
+          "of students. On the other hand, a rude and ill-mannered person is disliked (g)",
+          "all. No amount of wealth or high academic degrees can compensate for the (h)",
+          "of good manners. Therefore, we should practise politeness in our daily (i)",
+          "to make society peaceful and (j)",
+          "."
+        ],
+        answers: ["character", "respect", "status", "courtesy", "home", "behaviour", "by", "lack", "conduct", "harmonious"]
+      },
+      {
+        source: "Set 26 • Feni Girls' Cadet College Test Exam",
+        parts: [
+          "Load-shedding means the suspension of the supply of (a)",
+          "for a certain period. It occurs when the generation of power is less than the (b)",
+          ". Unplanned distribution, illegal connections and system loss also (c)",
+          "to this problem. Load-shedding causes untold sufferings to people of all walks of (d)",
+          ". Students cannot continue their studies properly, especially during (e)",
+          ". Mills and factories remain idle, which hampers industrial (f)",
+          ". Patients in hospitals suffer seriously when operations are disrupted. Foodstuffs kept in refrigerators get (g)",
+          ". To solve this crisis, more power plants should be (h)",
+          "up and renewable energy like solar power must be promoted. People should also avoid the (i)",
+          "of electricity in their daily (j)",
+          "."
+        ],
+        answers: ["electricity", "demand", "contribute", "life", "examinations", "production", "spoilt", "set", "misuse", "lives"]
+      },
+      {
+        source: "Set 27 • Bogura Cantonment Public School Test Exam",
+        parts: [
+          "A winter morning is very misty and (a)",
+          ". There is dense fog everywhere. Sometimes the fog is so thick that the sun rays cannot (b)",
+          "through it. Everything looks hazy from a short (c)",
+          ". Dew drops fall on leaves and grass blades at night and glitter like (d)",
+          "when the morning sun shines on them. People wake up late and shiver in the biting (e)",
+          ". Poor people gather straw and dry leaves to make a (f)",
+          "and warm themselves. Domestic animals also remain inside their sheds. However, a winter morning is famous for delicious date juice and various kinds of (g)",
+          ". As the day advances, the fog gradually (h)",
+          "and people get busy with their daily (i)",
+          ". Thus, a winter morning has both charm and (j)",
+          "."
+        ],
+        answers: ["cold", "pass", "distance", "pearls", "cold", "fire", "pithas", "disappears", "work", "hardship"]
+      },
+      {
+        source: "Set 28 • Savar Cantonment Public School Test Exam",
+        parts: [
+          "Newspaper is called the storehouse of (a)",
+          ". It brings us news of the whole world at our doorstep every (b)",
+          ". By reading newspapers, we can learn about politics, economics, sports, science, literature and (c)",
+          ". For students, reading an English newspaper daily helps enrich their (d)",
+          "and improve their writing skills. Trade and commerce also depend largely on market news published in (e)",
+          ". However, sometimes newspapers publish biased or false reports to serve vested (f)",
+          ". This yellow journalism misleads people and creates social (g)",
+          ". Therefore, journalists must remain objective and (h)",
+          "to the truth. Readers should also judge news with wisdom and (i)",
+          "rather than believing everything (j)",
+          "."
+        ],
+        answers: ["knowledge", "morning", "culture", "vocabulary", "newspapers", "interests", "unrest", "committed", "reason", "blindly"]
+      },
+      {
+        source: "Set 29 • Rangpur Cantonment Public School Test Exam",
+        parts: [
+          "21st February is a memorable day in our (a)",
+          "history. On this day in 1952, several heroic sons of our soil laid down their (b)",
+          "to establish Bangla as one of the state languages. Salam, Barkat, Rafiq, Jabbar and many others sacrificed their lives in (c)",
+          "of our mother tongue. Since then, we observe this day as Shaheed Dibosh with great respect and (d)",
+          ". People walk barefoot to the Shaheed Minar early in the morning singing the mournful song and place wreaths of (e)",
+          "at the altar. Recognizing the supreme sacrifice of our language martyrs, UNESCO declared 21st February as International Mother Language Day in (f)",
+          ". Now the day is observed all over the (g)",
+          ". It inspires us to love our language and preserve our rich cultural (h)",
+          ". We feel proud (i)",
+          "our glorious past and pray for the salvation of the (j)",
+          "souls."
+        ],
+        answers: ["national", "lives", "defence", "solemnity", "flowers", "1999", "world", "heritage", "of", "departed"]
+      },
+      {
+        source: "Set 30 • Saint Joseph Higher Secondary School Test Exam",
+        parts: [
+          "Climate change is now the most pressing (a)",
+          "facing humanity. Due to rapid industrialization and burning of fossil fuels, greenhouse gases are accumulating in the (b)",
+          ". Consequently, the average temperature of the earth is rising steadily, which is known as global (c)",
+          ". Polar ice caps are melting and sea levels are rising at an alarming (d)",
+          ". Low-lying coastal countries like Bangladesh are at the highest (e)",
+          "of going under water. Frequent cyclones, tidal surges, floods and droughts have become common (f)",
+          ". To combat climate change, developed nations must reduce carbon (g)",
+          "immediately. We should also plant more trees, use green energy and protect our (h)",
+          ". Global unity and prompt action are essential to save our planet for future (i)",
+          "before it is too (j)",
+          "."
+        ],
+        answers: ["threat", "atmosphere", "warming", "rate", "risk", "phenomena", "emissions", "forests", "generations", "late"]
+      }
+    ];
+
+    const TAGS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+    let currentSet = 0;
+    let activeBlank = 0;
+    let answersBySet = {};
+    let checkedBySet = {};
+    let shuffledBySet = {};
+
+    function makeShuffled(list) {
+      const copy = [...list];
+      let tries = 0;
+      do {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const r = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[r]] = [copy[r], copy[i]];
+        }
+        tries++;
+      } while (copy.join("|") === list.join("|") && tries < 10);
+      return copy;
+    }
+
+    function getShuffled(idx) {
+      if (!shuffledBySet[idx]) {
+        shuffledBySet[idx] = makeShuffled(SETS[idx].answers);
+      }
+      return shuffledBySet[idx];
+    }
+
+    function shuffleWords() {
+      shuffledBySet[currentSet] = makeShuffled(SETS[currentSet].answers);
+      renderClues();
+    }
+
+    function getUserAns(idx = currentSet) {
+      if (!answersBySet[idx]) {
+        answersBySet[idx] = Array(10).fill("");
+      }
+      return answersBySet[idx];
+    }
+
+    function updateOverall() {
+      let total = 0;
+      SETS.forEach((s, i) => {
+        const u = answersBySet[i] || [];
+        s.answers.forEach((ans, k) => {
+          if (u[k] && u[k].toLowerCase() === ans.toLowerCase()) total++;
+        });
+      });
+      document.getElementById("overallScore").textContent = `Score: ${total} / 300`;
+    }
+
+    function renderClues() {
+      const wrap = document.getElementById("clueWords");
+      wrap.innerHTML = "";
+      const words = getShuffled(currentSet);
+      const userAns = getUserAns();
+
+      const usedMap = {};
+      userAns.forEach(w => {
+        if (w) usedMap[w] = (usedMap[w] || 0) + 1;
+      });
+      const seenMap = {};
+
+      words.forEach(word => {
+        seenMap[word] = (seenMap[word] || 0) + 1;
+        const isUsed = (usedMap[word] || 0) >= seenMap[word];
+
+        const btn = document.createElement("button");
+        btn.className = "clue-chip" + (isUsed ? " used" : "");
+        btn.textContent = word;
+        btn.onclick = () => pickWord(word);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      const data = SETS[currentSet];
+      const userAns = getUserAns();
+      const isChecked = !!checkedBySet[currentSet];
+
+      document.getElementById("setNum").textContent = currentSet + 1;
+      document.getElementById("setSource").textContent = data.source;
+      document.getElementById("selectedSlot").textContent = `Active: (${TAGS[activeBlank]})`;
+
+      const passageEl = document.getElementById("passage");
+      passageEl.innerHTML = "";
+
+      for (let i = 0; i < 10; i++) {
+        passageEl.appendChild(document.createTextNode(data.parts[i] + " "));
+
+        const box = document.createElement("span");
+        const val = userAns[i];
+        box.className = "blank";
+        if (i === activeBlank) box.classList.add("active");
+        if (val) box.classList.add("filled");
+
+        if (isChecked && val) {
+          if (val.toLowerCase() === data.answers[i].toLowerCase()) {
+            box.classList.add("correct");
+          } else {
+            box.classList.add("wrong");
+          }
+        }
+
+        box.textContent = val || (i === activeBlank ? "..." : "");
+        box.onclick = () => onBlankTap(i);
+        passageEl.appendChild(box);
+
+        passageEl.appendChild(document.createTextNode(" "));
+      }
+
+      if (data.parts[10]) {
+        passageEl.appendChild(document.createTextNode(data.parts[10]));
+      }
+
+      const ansList = document.getElementById("answerList");
+      ansList.innerHTML = "";
+      data.answers.forEach((ans, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "answer-cell";
+        cell.textContent = `(${TAGS[idx]}) ${ans}`;
+        ansList.appendChild(cell);
+      });
+
+      renderClues();
+      renderResult();
+      updateOverall();
+    }
+
+    function onBlankTap(idx) {
+      const userAns = getUserAns();
+      if (activeBlank === idx && userAns[idx]) {
+        userAns[idx] = "";
+        checkedBySet[currentSet] = false;
+      } else {
+        activeBlank = idx;
+      }
+      renderAll();
+    }
+
+    function pickWord(word) {
+      const userAns = getUserAns();
+      userAns[activeBlank] = word;
+      checkedBySet[currentSet] = false;
+
+      let next = -1;
+      for (let i = activeBlank + 1; i < 10; i++) {
+        if (!userAns[i]) { next = i; break; }
+      }
+      if (next === -1) {
+        for (let i = 0; i < 10; i++) {
+          if (!userAns[i]) { next = i; break; }
+        }
+      }
+      if (next !== -1) {
+        activeBlank = next;
+      } else if (activeBlank < 9) {
+        activeBlank++;
+      }
+
+      renderAll();
+    }
+
+    function checkSet() {
+      checkedBySet[currentSet] = true;
+      renderAll();
+    }
+
+    function renderResult() {
+      const box = document.getElementById("resultBox");
+      if (!checkedBySet[currentSet]) {
+        box.style.display = "none";
+        return;
+      }
+      const data = SETS[currentSet];
+      const userAns = getUserAns();
+      let right = 0;
+      data.answers.forEach((ans, i) => {
+        if (userAns[i] && userAns[i].toLowerCase() === ans.toLowerCase()) right++;
+      });
+      box.style.display = "block";
+      box.textContent = `Set ${currentSet + 1} Result: ${right} / 10 (${right * 0.5} Marks)`;
+    }
+
+    function toggleAnswerPanel() {
+      const panel = document.getElementById("answerPanel");
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+    function clearSet() {
+      answersBySet[currentSet] = Array(10).fill("");
+      checkedBySet[currentSet] = false;
+      activeBlank = 0;
+      document.getElementById("answerPanel").style.display = "none";
+      renderAll();
+    }
+
+    function prevSet() {
+      if (currentSet > 0) {
+        currentSet--;
+        activeBlank = 0;
+        document.getElementById("answerPanel").style.display = "none";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function nextSet() {
+      if (currentSet < SETS.length - 1) {
+        currentSet++;
+        activeBlank = 0;
+        document.getElementById("answerPanel").style.display = "none";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function openModal() {
+      const grid = document.getElementById("modalGrid");
+      grid.innerHTML = "";
+      SETS.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.className = "set-pick" + (idx === currentSet ? " current" : "");
+        b.textContent = `${idx + 1}`;
+        b.onclick = () => {
+          currentSet = idx;
+          activeBlank = 0;
+          document.getElementById("answerPanel").style.display = "none";
+          document.getElementById("setModal").style.display = "none";
+          renderAll();
+        };
+        grid.appendChild(b);
+      });
+      document.getElementById("setModal").style.display = "flex";
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
